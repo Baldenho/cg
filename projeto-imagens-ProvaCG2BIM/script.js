@@ -48,6 +48,7 @@ function addResultCanvas(canvas, label, blob = null) {
   wrapper.appendChild(title);
   canvas.style.maxHeight = '160px';
   wrapper.appendChild(canvas);
+
   if (blob) {
     const info = document.createElement('p');
     info.textContent = `Tamanho: ${Math.round(blob.size/1024)} KB`;
@@ -55,11 +56,13 @@ function addResultCanvas(canvas, label, blob = null) {
     const a = document.createElement('a');
     a.textContent = 'Baixar';
     a.href = URL.createObjectURL(blob);
-    a.download = `${label.replace(/\s+/g,'_').toLowerCase()}.png`;
+    const ext = blob.type === "image/webp" ? "webp" : "png";
+    a.download = `${label.replace(/\s+/g,'_').toLowerCase()}.${ext}`;
     a.className = 'btn';
     a.style.marginTop = '8px';
     wrapper.appendChild(a);
   }
+
   resultsGallery.appendChild(wrapper);
 }
 
