@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trabalho - Computação Gráfica (Entrega)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Computação Gráfica — Ferramenta de Processamento de Imagens</h1>
+    <p class="subtitle">Carregue uma imagem e aplique as operações pedidas no enunciado.</p>
+    <p class="note">Referência do enunciado: <a href="CG_2BIM_Prova_Comp.pdf" target="_blank" rel="noopener noreferrer">CG_2BIM_Prova_Comp.pdf</a></p>
+  </header>
+
+  <main class="container">
+
+    <!-- Upload / controles iniciais -->
+    <section class="upload-panel card">
+      <h2>1 — Carregar imagem</h2>
+      <input id="fileInput" type="file" accept="image/*" />
+      <div id="fileInfo" class="file-info" aria-live="polite">
+        <p>Nenhum arquivo selecionado</p>
+      </div>
+      <button id="loadBtn" class="btn" disabled>Carregar imagem</button>
+    </section>
+
+    <!-- Visualização da imagem original -->
+    <section class="preview-panel card">
+      <h2>Imagem Original</h2>
+      <!-- Canvas principal (JS desenhará aqui) -->
+      <canvas id="originalCanvas" class="preview-canvas" aria-label="Preview imagem"></canvas>
+      <div class="meta">
+        <p id="dimensions">Dimensões: —</p>
+        <p id="filesize">Tamanho do arquivo: —</p>
+      </div>
+    </section>
+
+    <!-- Painel de Ações (botões) -->
+    <aside class="actions-panel card">
+      <h2>Operações</h2>
+      <div class="actions-grid">
+        <button id="resize75" class="btn" disabled>Reduzir 75%</button>
+        <button id="resize50" class="btn" disabled>Reduzir 50%</button>
+        <button id="resize25" class="btn" disabled>Reduzir 25%</button>
+        <button id="toWebp" class="btn" disabled>Converter para WEBP</button>
+        <button id="flipV" class="btn" disabled>Espelhamento Vertical</button>
+        <button id="grayscale" class="btn" disabled>Converter para Tons de Cinza</button>
+        <button id="histogram" class="btn" disabled>Gerar Histogramas</button>
+      </div>
+    </aside>
+
+    <!-- Área de resultados (thumbnails / outputs) -->
+    <section class="results-panel card">
+      <h2>Resultados</h2>
+      <div id="resultsGallery" class="gallery">
+        <!-- JS irá popular os thumbnails/resultados aqui -->
+      </div>
+    </section>
+
+    <!-- Área de histogramas e estatísticas -->
+    <section class="stats-panel card">
+      <h2>Histogramas e Estatísticas</h2>
+      <div id="histograms">
+        <!-- Gráficos Chart.js ou <canvas> serão inseridos aqui -->
+      </div>
+      <div id="statsSummary">
+        <!-- Min/Max/Média/Mediana/Desvio-padrão por canal -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bottom">
+    <small>Desenvolvimento: [Seu nome] • Faculdade • Projeto para apresentação</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
